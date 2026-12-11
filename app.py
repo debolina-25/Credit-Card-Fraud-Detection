@@ -1,0 +1,45 @@
+
+import streamlit as st
+import pandas as pd
+import joblib
+import numpy as np
+
+model = joblib.load("fraud_detection_model.pkl")
+scaler = joblib.load("fraud_scaler.pkl")
+
+st.title("Credit Card Fraud Detection")
+
+st.write("AI-powered transaction risk prediction")
+
+st.subheader("Enter Transaction Details")
+
+time = st.number_input("Transaction Time", min_value=0.0)
+amount = st.number_input("Transaction Amount", min_value=0.0)
+
+values = []
+
+for i in range(1, 29):
+    values.append(
+        st.number_input(f"V{i}", value=0.0, key=f"v{i}")
+    )
+
+if st.button("Check Transaction"):
+
+    input_data = pd.DataFrame(
+        [[time] + values + [amount]],
+        columns=["Time"] +
+        [f"V{i}" for i in range(1, 29)] +
+        ["Amount"]
+    )
+
+    scaled_data = scaler.transform(input_data)
+
+    prediction = model.predict(scaled_data)[0]
+    probability = model.predict_proba(scaled_data)[0][1]
+
+    if prediction == 1:
+        st.error("FRAUD TRANSACTION DETECTED!")
+    else:
+        st.success("GENUINE TRANSACTION")
+
+    st.metric("Fraud Probability", f"{probability * 100:.2f}%")
