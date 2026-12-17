@@ -23,7 +23,13 @@ time_hours = st.number_input(
 )
 
 time = time_hours * 3600
-amount = st.number_input("Transaction Amount", min_value=0.0)
+amount = st.number_input(
+    "Transaction Amount (₹)",
+    min_value=0.0,
+    max_value=100000.0,
+    value=100.0,
+    step=100.0
+)
 
 values = []
 
