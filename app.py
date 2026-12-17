@@ -13,7 +13,16 @@ st.write("AI-powered transaction risk prediction")
 
 st.subheader("Enter Transaction Details")
 
-time = st.number_input("Transaction Time", min_value=0.0)
+time_hours = st.number_input(
+    "Elapsed Time (Hours)",
+    min_value=0.0,
+    max_value=48.0,
+    value=0.0,
+    step=0.5,
+    help="Time elapsed since the first transaction. Dataset covers approximately 48 hours."
+)
+
+time = time_hours * 3600
 amount = st.number_input("Transaction Amount", min_value=0.0)
 
 values = []
