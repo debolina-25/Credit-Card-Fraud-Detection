@@ -16,7 +16,7 @@ st.subheader("Enter Transaction Details")
 time_hours = st.number_input(
     "Elapsed Time (Hours)",
     min_value=0.0,
-    max_value=48.0,
+    max_value=24.0,
     value=0.0,
     step=0.5,
     help="Time elapsed since the first transaction. Dataset covers approximately 48 hours."
