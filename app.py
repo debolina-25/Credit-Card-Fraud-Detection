@@ -31,11 +31,19 @@ amount = st.number_input(
     step=100.0
 )
 
+
 values = []
 
 for i in range(1, 29):
     values.append(
-        st.number_input(f"V{i}", value=0.0, key=f"v{i}")
+        st.number_input(
+            f"V{i}",
+            min_value=-100.0,
+            max_value=100.0,
+            value=0.0,
+            step=0.01,
+            key=f"v{i}"
+        )
     )
 
 if st.button("Check Transaction"):
